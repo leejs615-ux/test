@@ -1,0 +1,56 @@
+:root {
+  --bg: #f7f7f9; --panel: #fff; --ink: #111827; --muted: #6b7280; --line: #e5e7eb;
+  --up: #dc2626; --down: #2563eb; --accent: #4338ca;
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  color: var(--ink); background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.app { max-width: 1120px; margin: 0 auto; padding: 20px 20px 72px; }
+.top { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.top h1 { font-size: 20px; margin: 0 8px 0 0; }
+.search { position: relative; flex: 1; min-width: 240px; }
+.search input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; background: var(--panel); }
+.results { position: absolute; z-index: 10; top: 44px; left: 0; right: 0; margin: 0; padding: 4px; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+.results li { padding: 8px 10px; border-radius: 6px; cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
+.results li:hover { background: #eef2ff; }
+.results span, .results em { color: var(--muted); font-size: 13px; font-style: normal; }
+.results .empty { color: var(--muted); cursor: default; }
+.tabs { display: flex; background: #eceef3; padding: 3px; border-radius: 8px; }
+.tabs button { border: 0; background: none; padding: 7px 14px; border-radius: 6px; font-size: 14px; cursor: pointer; color: var(--muted); }
+.tabs button.active { background: var(--panel); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.title h2 { margin: 24px 0 4px; font-size: 24px; }
+.title small { font-size: 14px; color: var(--muted); font-weight: 400; }
+.title p { margin: 0; color: var(--muted); font-size: 14px; }
+.sample { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #fef3c7; color: #92400e; font-size: 12px; }
+.status { min-height: 18px; }
+.error { padding: 12px 14px; background: #fef2f2; color: #991b1b; border-radius: 8px; }
+main.stale { opacity: .55; transition: opacity .15s; }
+.grid { display: grid; grid-template-columns: 1fr 280px; gap: 16px; margin-top: 12px; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+.chart { height: 360px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.badge { margin: 8px 2px 0; font-size: 13px; color: var(--muted); cursor: help; }
+.badge strong { color: var(--ink); }
+.sliders { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.sliders h2 { margin: 0 0 12px; font-size: 15px; }
+.slider { margin-bottom: 16px; font-size: 14px; }
+.slider .row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.slider input[type=range] { flex: 1; accent-color: var(--accent); }
+.slider output { min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; }
+.slider.disabled { color: var(--muted); }
+.slider.disabled output { font-size: 11px; min-width: auto; white-space: nowrap; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+@media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--muted); border-radius: 12px; padding: 16px; }
+.card-bear { border-top-color: var(--down); }
+.card-bull { border-top-color: var(--up); }
+.card-base { border-top-color: var(--accent); }
+.card header { display: flex; justify-content: space-between; align-items: center; }
+.card h3 { margin: 0; font-size: 16px; }
+.prob { font-size: 12px; color: var(--muted); background: #f3f4f6; padding: 2px 8px; border-radius: 999px; }
+.median { font-size: 22px; font-weight: 700; margin: 12px 0 2px; font-variant-numeric: tabular-nums; }
+.median span { font-size: 14px; font-weight: 600; margin-left: 4px; }
+.up { color: var(--up); } .down { color: var(--down); }
+.range { margin: 0 0 10px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.card ul { margin: 0; padding-left: 16px; font-size: 13px; color: #374151; line-height: 1.6; }
+.disclaimer { position: fixed; bottom: 0; left: 0; right: 0; padding: 10px; text-align: center; font-size: 13px; background: #111827; color: #f9fafb; }
