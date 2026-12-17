@@ -39,3 +39,10 @@ describe('runScenario', () => {
     expect(up.scenarios[1].assumptions.some((a) => a.includes('+10.0%'))).toBe(true);
   });
 });
+
+describe('conditional assumptions', () => {
+  it('discloses the stock-specific trend carried by alpha', () => {
+    const r = runScenario({ stockBars: stock, indexBars: index, horizonDays: 63, conditions: { indexChangePct: 0 }, paths: 500 });
+    expect(r.scenarios[1].assumptions.some((a) => a.startsWith('종목 고유 추세'))).toBe(true);
+  });
+});

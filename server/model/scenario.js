@@ -40,7 +40,7 @@ export function runScenario({ stockBars, indexBars, horizonDays, conditions = {}
   if (conditional) {
     drift = (params.beta * Math.log(1 + m) + params.alpha * T) / T;
     vol = params.residStd;
-    common.unshift(`${marketName} ${pct(m)} 가정`);
+    common.unshift(`${marketName} ${pct(m)} 가정`, `종목 고유 추세 ${pct(Math.exp(params.alpha * T) - 1)} (과거 초과수익 연장)`);
   } else {
     drift = params.mu;
     vol = params.sigma;

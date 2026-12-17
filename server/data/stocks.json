@@ -11,5 +11,5 @@
   { "code": "196170", "name": "알테오젠", "market": "KOSDAQ", "sample": { "price": 330000, "beta": 1.2, "noise": 0.03 } },
   { "code": "028300", "name": "HLB", "market": "KOSDAQ", "sample": { "price": 75000, "beta": 1.2, "noise": 0.035 } },
   { "code": "263750", "name": "펄어비스", "market": "KOSDAQ", "sample": { "price": 35000, "beta": 1.0, "noise": 0.025 } },
-  { "code": "999990", "name": "테스트신규상장", "market": "KOSDAQ", "sample": { "price": 20000, "beta": 1.0, "noise": 0.04, "days": 40 } }
+  { "code": "999990", "name": "테스트신규상장", "market": "KOSDAQ", "sample": { "price": 20000, "beta": 1.0, "noise": 0.04, "days": 40 }, "fixtureOnly": true }
 ]

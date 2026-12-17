@@ -20,7 +20,7 @@ export function apiRouter({ provider, providerName }) {
 
   async function load(code, days) {
     try {
-      return await Promise.all([provider.history(code, days), provider.indexHistory(findStock(code).market, days)]);
+      return await Promise.all([provider.history(code, days), provider.indexHistory(findStock(code, providerName).market, days)]);
     } catch {
       throw new HttpError(502, 'DATA_UNAVAILABLE');
     }
@@ -34,12 +34,12 @@ export function apiRouter({ provider, providerName }) {
       res.status(500).json({ error: 'INTERNAL' });
     });
 
-  r.get('/stocks/search', (req, res) => res.json({ results: searchStocks(req.query.q) }));
+  r.get('/stocks/search', (req, res) => res.json({ results: searchStocks(req.query.q, 20, providerName) }));
 
   r.get(
     '/stocks/:code/history',
     wrap(async (req, res) => {
-      const stock = findStock(req.params.code);
+      const stock = findStock(req.params.code, providerName);
       if (!stock) throw new HttpError(404, 'UNKNOWN_CODE');
       const days = Math.min(Math.max(parseInt(req.query.days, 10) || 252, 1), 1000);
       let bars;
@@ -56,7 +56,7 @@ export function apiRouter({ provider, providerName }) {
     '/scenario',
     wrap(async (req, res) => {
       const { code, horizon, conditions = {} } = req.body ?? {};
-      const stock = findStock(code);
+      const stock = findStock(code, providerName);
       if (!stock) throw new HttpError(404, 'UNKNOWN_CODE');
       const horizonDays = HORIZONS[horizon];
       const m = conditions?.indexChangePct;

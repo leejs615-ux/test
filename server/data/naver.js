@@ -18,7 +18,21 @@ async function fetchBars(symbol, days) {
   return parseNaverXml(await res.text());
 }
 
-export const naverProvider = {
-  history: (code, days) => fetchBars(code, days),
-  indexHistory: (market, days) => fetchBars(market, days),
-};
+// 같은 심볼·기간 요청은 ttlMs 동안 재사용 (슬라이더·탭 조작 시 과도한 요청 방지)
+export function createNaverProvider({ ttlMs = 10 * 60 * 1000 } = {}) {
+  const cache = new Map();
+  const cached = (symbol, days) => {
+    const key = `${symbol}|${days}`;
+    const hit = cache.get(key);
+    if (hit && Date.now() - hit.at < ttlMs) return hit.promise;
+    const promise = fetchBars(symbol, days).catch((e) => {
+      cache.delete(key);
+      throw e;
+    });
+    cache.set(key, { at: Date.now(), promise });
+    return promise;
+  };
+  return { history: cached, indexHistory: cached };
+}
+
+export const naverProvider = createNaverProvider();

@@ -39,3 +39,11 @@ describe('fixture provider', () => {
     expect((await p.indexHistory('KOSDAQ', 100)).length).toBe(100);
   });
 });
+
+describe('fixture-only stocks', () => {
+  it('are hidden outside fixture mode', () => {
+    expect(searchStocks('테스트', 20, 'naver')).toEqual([]);
+    expect(findStock('999990', 'naver')).toBeUndefined();
+    expect(findStock('999990', 'fixture')).toBeDefined();
+  });
+});
