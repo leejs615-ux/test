@@ -1,0 +1,41 @@
+import { describe, it, expect } from 'vitest';
+import { parseNaverXml } from '../../server/data/naver.js';
+import { getProvider, searchStocks, findStock } from '../../server/data/index.js';
+
+describe('naver parser', () => {
+  it('parses item rows', () => {
+    const xml = `<?xml version="1.0" encoding="EUC-KR" ?><protocol><chartdata symbol="005930">
+      <item data="20261215|71000|72000|70500|71500|1234567" />
+      <item data="20261216|71500|73000|71000|72800|2345678" />
+    </chartdata></protocol>`;
+    expect(parseNaverXml(xml)).toEqual([
+      { date: '2026-12-15', close: 71500 },
+      { date: '2026-12-16', close: 72800 },
+    ]);
+  });
+});
+
+describe('stock list', () => {
+  it('searches by name', () => {
+    expect(searchStocks('삼성').map((s) => s.code)).toContain('005930');
+  });
+  it('searches by code prefix', () => {
+    expect(searchStocks('0059').map((s) => s.code)).toContain('005930');
+  });
+  it('finds by code', () => {
+    expect(findStock('005930')).toMatchObject({ name: '삼성전자', market: 'KOSPI' });
+    expect(findStock('000000')).toBeUndefined();
+  });
+});
+
+describe('fixture provider', () => {
+  const p = getProvider('fixture');
+  it('returns requested length in ascending order', async () => {
+    const bars = await p.history('005930', 300);
+    expect(bars).toHaveLength(300);
+    for (let i = 1; i < bars.length; i++) expect(bars[i].date > bars[i - 1].date).toBe(true);
+  });
+  it('has market indexes', async () => {
+    expect((await p.indexHistory('KOSDAQ', 100)).length).toBe(100);
+  });
+});
