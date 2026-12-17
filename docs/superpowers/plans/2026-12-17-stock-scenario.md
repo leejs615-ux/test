@@ -61,7 +61,7 @@
 - Produces:
   - `createRng(seed:number) => () => number` (mulberry32) + `normal(rng) => number` (Box–Muller)
   - `simulate({ s0, drift, vol, days, paths=5000, seed=42 }) => { bands: {p5,p25,p50,p75,p95}[] /*길이 days+1, 0일=s0*/, terminal: number[] }`
-    `drift`, `vol`은 일간 로그수익 기준; 스텝마다 `S *= exp(drift - vol²/2 + vol·z)`... 단 drift는 이미 로그 기대값이면 `exp(drift + vol·z)` 사용 — **로그 기대값 규약으로 통일**(호출자가 로그수익 평균을 넘김).
+    `drift`는 일간 로그수익 평균, `vol`은 일간 로그수익 표준편차. 스텝마다 `S *= exp(drift + vol·z)` (z~N(0,1)).
   - `percentile(sorted:number[], p:number) => number` (선형보간)
 
 - [ ] **Step 1: 테스트** — 같은 seed 두 번 → 동일 결과; `vol=0, drift=0` → 모든 밴드 = s0; `drift=0.001, vol=0.02, days=63, paths=20000` → `median(terminal)/s0` ≈ `exp(0.063)` (상대오차 2%); `drift=ln(0.5)/21, vol=0.05` → `min(terminal) > 0`; 밴드 단조 `p5≤p25≤p50≤p75≤p95`.
@@ -104,7 +104,7 @@
   - `searchStocks(q:string, limit=20) => {code, name, market}[]` — `stocks.json`에서 이름 부분일치·코드 접두 일치
   - `findStock(code) => {code,name,market} | undefined`
   - naver: `https://fchart.stock.naver.com/sise.nhn?symbol={code}&timeframe=day&count={days}&requestType=0` XML의 `<item data="YYYYMMDD|시|고|저|종|거래량"/>` 파싱 (지수 symbol `KOSPI`/`KOSDAQ`). `parseNaverXml(xml) => bars` 를 export.
-  - fixture: `stocks.json`의 대표 종목(005930 삼성전자, 000660 SK하이닉스, 035420 NAVER, 247540 에코프로비엠, 086520 에코프로, 091990 셀트리온헬스케어 대신 068270 셀트리온 등 ~10개) + 지수에 대해 `make-fixtures.js`가 시드 고정 합성 500일 데이터 생성. 신규상장 케이스용 `999990 테스트신규상장` 40일 데이터 포함.
+  - fixture: `stocks.json`의 대표 종목(005930 삼성전자, 000660 SK하이닉스, 035420 NAVER, 247540 에코프로비엠, 086520 에코프로, 068270 셀트리온, 005380 현대차, 035720 카카오, 196170 알테오젠, 042700 한미반도체) + 지수에 대해 `make-fixtures.js`가 시드 고정 합성 500일 데이터 생성. 신규상장 케이스용 `999990 테스트신규상장` 40일 데이터 포함.
 
 - [ ] **Step 1: 테스트** — `parseNaverXml` 샘플 문자열 2행 → 날짜 `2026-12-16` 형식·종가 숫자; `searchStocks('삼성')`에 005930 포함; `searchStocks('0059')` 코드 접두; fixture `history('005930',300)` 길이 300, 날짜 오름차순.
 - [ ] **Step 2:** FAIL
