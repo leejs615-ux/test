@@ -47,3 +47,21 @@ describe('fixture-only stocks', () => {
     expect(findStock('999990', 'fixture')).toBeDefined();
   });
 });
+
+describe('full KRX list', () => {
+  it('is used outside fixture mode when present, never in fixture mode', async () => {
+    const { writeFileSync, mkdtempSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const { tmpdir } = await import('node:os');
+    const file = join(mkdtempSync(join(tmpdir(), 'krx-')), 'krx-stocks.json');
+    writeFileSync(file, JSON.stringify([{ code: '123450', name: '가나다전자', market: 'KOSDAQ' }]));
+    process.env.KRX_LIST_PATH = file;
+    try {
+      expect(searchStocks('가나다', 20, 'naver')).toEqual([{ code: '123450', name: '가나다전자', market: 'KOSDAQ' }]);
+      expect(findStock('123450', 'naver')).toMatchObject({ market: 'KOSDAQ' });
+      expect(searchStocks('가나다', 20, 'fixture')).toEqual([]);
+    } finally {
+      delete process.env.KRX_LIST_PATH;
+    }
+  });
+});

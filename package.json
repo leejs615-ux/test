@@ -9,7 +9,8 @@
     "start": "node server/app.js",
     "build": "vite build",
     "test": "vitest run",
-    "fixtures": "node scripts/make-fixtures.js"
+    "fixtures": "node scripts/make-fixtures.js",
+    "update-stocks": "node scripts/update-stocks.js"
   },
   "dependencies": {
     "chart.js": "^4.6.3",

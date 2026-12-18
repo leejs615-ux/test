@@ -108,7 +108,10 @@ npm test             # 테스트
 - `fixture` (기본): `server/data/fixtures/`의 **합성 샘플 데이터** — 실제 시세가 아닙니다. 화면에 "샘플 데이터" 표시가 붙습니다.
 - `naver`: 네이버 금융 일봉(무인증, `fchart.stock.naver.com`)
 
-검색 가능한 종목은 `server/data/stocks.json`에 있습니다. 종목을 추가하려면 이 파일에 넣으면 됩니다(`sample`은 fixture 생성용).
+검색 목록:
+- `fixture` 모드: `server/data/stocks.json`의 샘플 종목만 (샘플 데이터가 있는 종목)
+- `naver` 모드: `npm run update-stocks`로 받은 **코스피·코스닥 전체 상장 종목**(`server/data/krx-stocks.json`).
+  KRX KIND(kind.krx.co.kr)에서 받으며, 파일이 없으면 샘플 종목 목록을 씁니다. 신규 상장·상장폐지 반영을 위해 가끔 다시 실행하세요.
 
 ### 한계
 - 과거 변동성·추세가 이어진다는 가정입니다. 실적 발표, 공시, 급변 이벤트는 반영되지 않습니다.
