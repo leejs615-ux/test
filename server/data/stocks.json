@@ -1,0 +1,15 @@
+[
+  { "code": "005930", "name": "삼성전자", "market": "KOSPI", "sample": { "price": 72000, "beta": 1.1, "noise": 0.012 } },
+  { "code": "000660", "name": "SK하이닉스", "market": "KOSPI", "sample": { "price": 180000, "beta": 1.5, "noise": 0.02 } },
+  { "code": "035420", "name": "NAVER", "market": "KOSPI", "sample": { "price": 190000, "beta": 0.9, "noise": 0.017 } },
+  { "code": "005380", "name": "현대차", "market": "KOSPI", "sample": { "price": 230000, "beta": 1.0, "noise": 0.015 } },
+  { "code": "068270", "name": "셀트리온", "market": "KOSPI", "sample": { "price": 180000, "beta": 0.8, "noise": 0.018 } },
+  { "code": "035720", "name": "카카오", "market": "KOSPI", "sample": { "price": 40000, "beta": 1.1, "noise": 0.02 } },
+  { "code": "042700", "name": "한미반도체", "market": "KOSPI", "sample": { "price": 90000, "beta": 1.7, "noise": 0.03 } },
+  { "code": "247540", "name": "에코프로비엠", "market": "KOSDAQ", "sample": { "price": 140000, "beta": 1.4, "noise": 0.03 } },
+  { "code": "086520", "name": "에코프로", "market": "KOSDAQ", "sample": { "price": 70000, "beta": 1.5, "noise": 0.033 } },
+  { "code": "196170", "name": "알테오젠", "market": "KOSDAQ", "sample": { "price": 330000, "beta": 1.2, "noise": 0.03 } },
+  { "code": "028300", "name": "HLB", "market": "KOSDAQ", "sample": { "price": 75000, "beta": 1.2, "noise": 0.035 } },
+  { "code": "263750", "name": "펄어비스", "market": "KOSDAQ", "sample": { "price": 35000, "beta": 1.0, "noise": 0.025 } },
+  { "code": "999990", "name": "테스트신규상장", "market": "KOSDAQ", "sample": { "price": 20000, "beta": 1.0, "noise": 0.04, "days": 40 }, "fixtureOnly": true }
+]
